@@ -10,15 +10,15 @@ from livekit.agents import (
     AgentSession,
 )
 
-from livekit.plugins import silero, openai, deepgram
+from livekit.plugins import silero,openai, deepgram
 
 load_dotenv()
 
 
-async def entrypoint(ctx: JobContext):
+async def entrypoint(ctx:JobContext):
     await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
 
-    agent = Agent(
+    agent=Agent(
         vad=silero.VAD.load(),
         stt=deepgram.STT(),
         llm=openai.LLM(
@@ -34,14 +34,14 @@ async def entrypoint(ctx: JobContext):
         ),
     )
 
-    session = AgentSession()
-    await session.start(agent, room=ctx.room)
+    session=AgentSession()
+    await session.start(agent,room=ctx.room)
 
     await session.say(
         "Hello! I am your voice assistant. How can I help you today?"
     )
 
-if __name__ == "__main__":
+if __name__=="__main__":
     cli.run_app(
         WorkerOptions(entrypoint_fnc=entrypoint)
     )
